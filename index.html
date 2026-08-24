@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Music Player</title>
+
+    <link rel="stylesheet" href="spotify.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <div class="logo">
+            🎵 MyMusic
+        </div>
+
+        <div class="search">
+            🔍
+            <input type="text" placeholder="What do you want to play?">
+        </div>
+
+        <div class="header-buttons">
+            <button>Premium</button>
+            <button>Support</button>
+            <button>Download</button>
+            <button>Sign up</button>
+            <button class="login">Log in</button>
+        </div>
+
+    </header>
+
+
+    <!-- Main Layout -->
+    <div class="main-container">
+
+        <!-- Sidebar -->
+        <aside>
+
+            <h3>Your Library</h3>
+
+            <div class="library-box">
+                <h4>Create your first playlist</h4>
+                <p>It's easy, we'll help you</p>
+
+                <button onclick="createPlaylist()">
+                    Create playlist
+                </button>
+            </div>
+
+            <div class="sidebar-links">
+                <p>Legal</p>
+                <p>Privacy Policy</p>
+                <p>Cookies</p>
+                <p>About Ads</p>
+                <p>Accessibility</p>
+            </div>
+
+        </aside>
+
+
+        <!-- Content -->
+        <main>
+
+            <section class="hero">
+
+                <img id="mainImage" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQg5awbUGdWJyKRtf3eBTm-rds2RmWeRMQ1xseljDL2sg&s=10">
+
+                <div class="hero-info">
+
+                    <p>Single</p>
+
+                    <h1 id="mainTitle">
+                        Tera Mera Rishta
+                    </h1>
+
+                    <p id="mainArtist">
+                        Mithoon • Saaj Bhatt
+                    </p>
+
+                    <button class="play-main" onclick="playSong()">
+                        ▶
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Trending Songs -->
+            <section>
+
+                <h2>Trending Songs</h2>
+
+                <div class="song-container">
+
+                    <div class="song-card"
+                         onclick="selectSong(
+                         'Tera Mera Rishta',
+                         'Mithoon',
+                         'images/song1.jpg',
+                         'music/song1.mp3'
+                         )">
+
+                        <img src="https://c.saavncdn.com/971/SNAP-English-2022-20220809064139-500x500.jpg">
+
+                        <h3>Tera Mera Rishta</h3>
+                        <p>Mithoon</p>
+
+                    </div>
+
+
+                    <div class="song-card"
+                         onclick="openSong(
+                         'Barsaat',
+                         'Banjare',
+                         'images/song2.jpg',
+                         'music/song2.mp3'
+                         )">
+
+                        <img src="https://c.saavncdn.com/977/Havana-English-2017-20171219200518-500x500.jpg">
+
+                        <h3>Barsaat</h3>
+                        <p>Banjare</p>
+
+                    </div>
+
+
+                    <div class="song-card"
+                         onclick="selectSong(
+                         'Vaaroon Forever',
+                         'Anand Bhaskar',
+                         'images/song3.jpg',
+                         'music/song1.mp3'
+                         )">
+
+                        <img src="https://c.saavncdn.com/622/Welcome-To-My-Life-English-2017-500x500.jpg">
+
+                        <h3>Vaaroon Forever</h3>
+                        <p>Anand Bhaskar</p>
+
+                    </div>
+
+
+                    <div class="song-card"
+                         onclick="selectSong(
+                         'Kalyani',
+                         'Shreya Ghoshal',
+                         'images/song4.jpg',
+                         'music/song2.mp3'
+                         )">
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx1ScDABZ5zCzrR1NREPFU66x1ZnmpwREzfBnc8tt7AQ&s">
+
+                        <h3>Kalyani</h3>
+                        <p>Shreya Ghoshal</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Popular Artists -->
+            <section>
+
+                <h2>Popular Artists</h2>
+
+                <div class="artists">
+
+                    <div>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHnjGmm03c1lD_z3Rg3qW9z71HMdUXIf5zXLLnU2jGLw&s=10">
+                        <p>Arijit Singh</p>
+                    </div>
+
+                    <div>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQYQpmgDhOpUBlmTg_l7FDvOoyaNvzP8wFHwGq2x6rMGBrw22h7c-R5fk&s=10">
+                        <p>Shreya Ghoshal</p>
+                    </div>
+
+                    <div>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFU-Ijq2Eo6kKDHo44dXh9n7U89DUTNdb90LK-sQSSwTTTZM3c2_YvQqo&s=10">
+                        <p>Sonu Nigam</p>
+                    </div>
+
+                    <div>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQabU17GBsQdBlcuuc0PPZJgFSSuQiAqrmP4ZsolWqxa2vsSBKdX1W1aFc&s=10">
+                        <p>Armaan Malik</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Music Player -->
+    <footer class="player">
+
+        <div class="current-song">
+
+            <img id="playerImage" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfJLkT5tszlekKeyD3UCKv5ApA6fmXhruvAfiYL8vioQ&s=10">
+
+            <div>
+                <h4 id="playerTitle">Tera Mera Rishta</h4>
+                <p id="playerArtist">Mithoon</p>
+            </div>
+
+        </div>
+
+
+        <div class="controls">
+
+            <div class="buttons">
+
+                <button>⏮</button>
+
+                <button
+                    id="playButton"
+                    onclick="togglePlay()">
+                    ▶
+                </button>
+
+                <button>⏭</button>
+
+            </div>
+
+            <input
+                type="range"
+                id="progress"
+                value="0"
+                min="0"
+                max="100"
+            >
+
+        </div>
+
+
+        <div class="volume">
+
+            🔊
+
+            <input
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+                value="1"
+                id="volume"
+            >
+
+        </div>
+
+    </footer>
+
+
+    <audio id="audio"></audio>
+
+    <script src="spotify.js"></script>
+
+</body>
+</html>
